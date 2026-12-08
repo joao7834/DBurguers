@@ -70,19 +70,35 @@ function renderProducts(lista) {
 
 function renderCart() {
   cartItems.innerHTML = "";
+
   const total = cartProducts.reduce((acc, product) => {
     return acc + product[4];
   }, 0);
-  cartProducts.forEach((product) => {
+
+  cartProducts.forEach((product, index) => {
     const [name, , , , price] = product;
+
     const nameCart = document.createElement("h3");
     const priceCart = document.createElement("span");
+    const rmvButton = document.createElement("button");
+
     nameCart.textContent = name;
     priceCart.textContent = `R$ ${price.toFixed(2).replace(".", ",")}`;
-    cartItems.append(nameCart, priceCart);
+
+    rmvButton.classList.add("rmvButton");
+    rmvButton.textContent = "Remover";
+
+    rmvButton.addEventListener("click", () => {
+      cartProducts.splice(index, 1);
+      renderCart();
+    });
+
+    cartItems.append(nameCart, priceCart, rmvButton);
   });
+
   const totalCart = document.createElement("h3");
   totalCart.textContent = `Total: R$ ${total.toFixed(2).replace(".", ",")}`;
+
   cartItems.append(totalCart);
 }
 
