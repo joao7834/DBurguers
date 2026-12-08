@@ -4,41 +4,108 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="src/css/style.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
     <script src="src/js/script.js" defer></script>
   </head>
-  <body>
+
+  <body class="bg-dark text-light">
     <div id="container">
-      <header>
-        <h1>D'Burguers</h1>
+      <header class="p-3">
+        <h1 class="text-warning fw-bold">D'Burguers</h1>
+        <p class="text-secondary mb-0">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
       </header>
 
-      <nav>
-        <h1>Navbar</h1>
-        <button id="openCart">Open</button>
+      <nav class="p-3 d-flex justify-content-end">
+        <button id="openCart" class="btn btn-warning">🛒 Carrinho</button>
       </nav>
 
-      <main>
-        <section id="inicio">
-          <h1>Inicio</h1>
+      <main class="container-fluid py-4">
+        <section id="inicio" class="mb-5">
+          <h1 class="display-4 fw-bold">O sabor que você merece.</h1>
+
+          <p class="lead text-secondary">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+
+          <button class="btn btn-warning mt-3">Conheça nosso cardápio</button>
         </section>
-        <section id="cardapio">
-          <h1>Cardápio</h1>
-          <div id="catalogo"></div>
+
+        <section id="cardapio" class="mb-5">
+          <h2 class="fw-bold mb-3">Nosso cardápio</h2>
+
+          <p class="text-secondary mb-4">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Confira
+            nossas opções e encontre seu próximo favorito.
+          </p>
+
+          <div
+            id="catalogo"
+            class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4"
+          ></div>
         </section>
-        <section id="sobre">
-          <h1>Sobre</h1>
+
+        <section id="sobre" class="py-5">
+          <h2 class="fw-bold mb-3">Sobre nós</h2>
+
+          <div class="row align-items-center g-4">
+            <div class="col-md-6">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+                nec odio. Praesent libero. Sed cursus ante dapibus diam.
+              </p>
+
+              <p>
+                Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis
+                sagittis ipsum. Praesent mauris.
+              </p>
+            </div>
+
+            <div class="col-md-6">
+              <div class="bg-secondary rounded-4 p-5 text-center">
+                <h3>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Itaque quis deleniti mollitia illum quibusdam perspiciatis ut
+                  excepturi illo nam quod, rem aliquid veniam in dolores
+                  necessitatibus natus eum nemo ducimus.
+                </h3>
+                <p class="mb-0">Lorem ipsum dolor sit amet.</p>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
       <aside id="cart" class="hidden">
-        <button id="closeCart">Close</button>
-        <h1>Aside</h1>
+        <button id="closeCart" class="btn btn-outline-light mb-3">
+          Fechar
+        </button>
+
+        <h2 class="fw-bold mb-4">Seu carrinho</h2>
+
         <div id="cartItems"></div>
       </aside>
 
-      <footer>
-        <h1>Footer</h1>
+      <footer class="p-4 text-center">
+        <h5 class="text-warning">D'Burguers</h5>
+
+        <p class="text-secondary">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </p>
+
+        <p class="text-secondary mb-0">
+          © 2026 D'Burguers — Todos os direitos reservados.
+        </p>
       </footer>
     </div>
   </body>
