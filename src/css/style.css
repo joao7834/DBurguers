@@ -1,0 +1,49 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+#container {
+    display: grid;
+    min-height: 100vh;
+    
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 80px 1fr 80px;
+    grid-template-areas: 
+        "header header nav nav aside"
+        "main main main main aside"
+        "footer footer footer footer aside";
+}
+
+header, nav, main, aside, article, footer, section {
+    border: 1px solid black;
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: nav;
+}
+
+main {
+    grid-area: main;
+}
+
+#cart {
+    grid-area: aside;
+    padding: 80px;
+    background-color: #222;
+    color: white;
+
+    transition: transform 0.3s ease;
+}
+
+#cart.hidden {
+    display: none;
+}
+
+footer {
+    grid-area: footer;
+}
