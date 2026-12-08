@@ -50,11 +50,15 @@ function renderProducts(lista) {
 
     title.textContent = name;
     paragraph.textContent = description;
-    priceElement.textContent = `R$ ${price}`;
+    priceElement.textContent = `R$ ${price.toFixed(2).replace(".", ",")}`;
     imageElement.src = image;
     imageElement.alt = name;
 
-    card.append(imageElement, title, paragraph, priceElement);
+    const buyButton = document.createElement("button");
+    buyButton.classList.add("buyButton");
+    buyButton.textContent = "Adicionar ao carrinho";
+
+    card.append(imageElement, title, paragraph, priceElement, buyButton);
     catalogo.append(card);
   });
 }
