@@ -89,6 +89,8 @@ const cartItems = document.getElementById("cartItems");
 const openCart = document.getElementById("openCart");
 const closeCart = document.getElementById("closeCart");
 const catalogo = document.getElementById("catalogo");
+const searchBar = document.getElementById("searchText");
+const catFilter = document.getElementById("categoryFilter");
 
 const cartProducts = [
   [products[0], 2],
@@ -152,10 +154,41 @@ function renderProducts(lista) {
 
     cardBody.append(title, paragraph, priceElement, buyButton);
     card.append(imageElement, cardBody);
-    catalogo.append(card);
+    const column = document.createElement("div");
+    column.classList.add("col");
+    column.append(card);
+    catalogo.append(column);
   });
 }
 
+searchBar.addEventListener("input", filterProducts);
+catFilter.addEventListener("change", filterProducts);
+
+function filterCategory(lista) {
+  const category = catFilter.value;
+  if (category === "todos") {
+    return lista;
+  }
+  return lista.filter((product) => {
+    return product[3] === category;
+  });
+}
+
+function filterProducts() {
+  const value = searchBar.value.toLowerCase().trim();
+  const searchProducts = products.filter((product) => {
+    return (
+      product[0].toLowerCase().includes(value) ||
+      product[1].toLowerCase().includes(value)
+    );
+  });
+  const filterProducts = filterCategory(searchProducts);
+  if (filterProducts.length === 0) {
+    catalogo.innerHTML = `<h3 style='color: silver';> Produto não encontrado </h3>`;
+  } else {
+    renderProducts(filterProducts);
+  }
+}
 function renderCart() {
   cartItems.innerHTML = "";
 
