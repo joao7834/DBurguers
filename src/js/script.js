@@ -84,14 +84,16 @@ const products = [
     25.9,
   ],
 ];
-
 const cart = document.getElementById("cart");
 const cartItems = document.getElementById("cartItems");
 const openCart = document.getElementById("openCart");
 const closeCart = document.getElementById("closeCart");
 const catalogo = document.getElementById("catalogo");
 
-const cartProducts = [];
+const cartProducts = [
+  [products[0], 2],
+  [products[1], 1],
+];
 
 openCart.addEventListener("click", () => {
   cart.classList.toggle("hidden");
@@ -112,7 +114,6 @@ function renderProducts(lista) {
 
   lista.forEach((product) => {
     const [name, description, image, category, price] = product;
-
     const card = document.createElement("article");
     const cardBody = document.createElement("div");
     const title = document.createElement("h3");
@@ -137,7 +138,15 @@ function renderProducts(lista) {
     buyButton.textContent = "Adicionar ao carrinho";
 
     buyButton.addEventListener("click", () => {
-      cartProducts.push(product);
+      const eProduct = cartProducts.find((item) => {
+        return item[0][0] === product[0];
+      });
+
+      if (eProduct) {
+        eProduct[1]++;
+      } else {
+        cartProducts.push([product, 1]);
+      }
       renderCart();
     });
 
@@ -150,19 +159,25 @@ function renderProducts(lista) {
 function renderCart() {
   cartItems.innerHTML = "";
 
-  const total = cartProducts.reduce((acc, product) => {
-    return acc + product[4];
+  const total = cartProducts.reduce((acc, item) => {
+    return acc + item[0][4] * item[1]; //preco * quantidade
   }, 0);
 
   cartProducts.forEach((product, index) => {
-    const [name, , , , price] = product;
+    const [name, , , , price] = product[0];
+    const quantity = product[1];
+    const subT = quantity * price;
 
     const nameCart = document.createElement("h3");
     const priceCart = document.createElement("span");
+    const quantCart = document.createElement("span");
+    const subTotal = document.createElement("span");
     const rmvButton = document.createElement("button");
+    const upButton = document.createElement("button");
+    const dwnButton = document.createElement("button");
 
     nameCart.textContent = name;
-    priceCart.textContent = `R$ ${price.toFixed(2).replace(".", ",")}`;
+    priceCart.textContent = `Preço p/Unidade: R$ ${price.toFixed(2).replace(".", ",")}`;
 
     rmvButton.classList.add("btn", "btn-outline-danger", "btn-sm");
     rmvButton.textContent = "Remover";
@@ -172,7 +187,37 @@ function renderCart() {
       renderCart();
     });
 
-    cartItems.append(nameCart, priceCart, rmvButton);
+    upButton.classList.add("btn", "btn-outline-success", "btn-sm");
+    upButton.textContent = "+";
+
+    upButton.addEventListener("click", () => {
+      product[1]++;
+      renderCart();
+    });
+
+    dwnButton.classList.add("btn", "btn-outline-secondary", "btn-sm");
+    dwnButton.textContent = "-";
+
+    dwnButton.addEventListener("click", () => {
+      if (product[1] > 1) {
+        product[1]--;
+      } else {
+        cartProducts.splice(index, 1);
+      }
+      renderCart();
+    });
+
+    quantCart.textContent = `Quantidade: ${quantity}`;
+    subTotal.textContent = `Subtotal: R$ ${subT.toFixed(2).replace(".", ",")}`;
+    cartItems.append(
+      nameCart,
+      priceCart,
+      quantCart,
+      subTotal,
+      upButton,
+      dwnButton,
+      rmvButton,
+    );
   });
 
   const totalCart = document.createElement("h3");
@@ -181,3 +226,4 @@ function renderCart() {
 }
 
 renderProducts(products);
+renderCart();
