@@ -5,6 +5,7 @@ const closeCart = document.getElementById("closeCart");
 const catalogo = document.getElementById("catalogo");
 const searchBar = document.getElementById("searchText");
 const catFilter = document.getElementById("categoryFilter");
+const checkButton = document.getElementById("checkoutButton");
 
 let cartProducts = loadCart(); //Pega os itens do local storage
 
@@ -171,6 +172,34 @@ function loadCart() {
 
 function saveCart(cart) {
   localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+checkButton.addEventListener("click", checkout);
+
+function checkout() {
+  if (cartProducts.length === 0) {
+    alert("Seu carrinho está vazio");
+    return;
+  }
+  let message = "Olá. Gostaria de fazer o seguinte pedido: ";
+
+  cartProducts.forEach((product) => {
+    const [productID, name, image, ingredients, price, quantity] = product;
+    message = message + `${quantity}x ${name}\n`;
+    message = message + `Ingredientes: ${ingredients.join(", ")}\n`;
+    message =
+      message +
+      `Subtotal: ${(price * quantity).toFixed(2).replace(".", ",")}\n\n`;
+  });
+  const total = cartProducts.reduce((acc, product) => {
+    return acc + product[4] * product[5];
+  }, 0);
+  message = message + `Total: R$ ${total.toFixed(2).replace(".", ",")}`;
+
+  const phone = "5519989487194";
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.location.href = url;
 }
 renderProducts(products);
 renderCart();
