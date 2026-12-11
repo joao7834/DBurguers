@@ -6,10 +6,7 @@ const catalogo = document.getElementById("catalogo");
 const searchBar = document.getElementById("searchText");
 const catFilter = document.getElementById("categoryFilter");
 
-const cartProducts = [
-  [products[0], 2],
-  [products[1], 1],
-];
+let cartProducts = loadCart(); //Pega os itens do local storage
 
 openCart.addEventListener("click", () => {
   cart.classList.toggle("hidden");
@@ -164,5 +161,12 @@ function renderCart() {
   cartItems.append(totalCart);
 }
 
+function loadCart() {
+  return JSON.parse(localStorage.getItem("cart") || []);
+}
+
+function saveCart(cart) {
+  localStorage.setItem(("cart", JSON.stringify(cart)));
+}
 renderProducts(products);
 renderCart();

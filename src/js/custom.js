@@ -21,107 +21,131 @@ const ingredients = [
   ["Maionese D'Burguers", 0, false],
 ];
 
-const ingList = document.getElementById("ingredientes");
+const ingList = document.getElementById("ingdList");
 const burguerPrice = document.getElementById("burguerPrice");
 const addCart = document.getElementById("addCart");
 
-const params = new URLSearchParams(window.location.search);
-const productID = Number(params.get("id"));
+const params = new URLSearchParams(window.location.search); //API Search Params, utilizada para pegar o parâmetro da url (ID), usando-a para reconhecer o produto - https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+
+const idParam = params.get("id"); //Pega id da url
+let productID;
+if (idParam === null) {
+  productID = -1;
+} else {
+  productID = Number(idParam);
+}
 const selectedProduct = products[productID];
 
-if (!selectedProduct) {
+if (!Number.isInteger(productID) || !selectedProduct) {
   window.location.href = "index.html";
-}
+} else {
+  let basePrice = selectedProduct[4];
 
-let basePrice = selectedProduct[4];
+  const burguerName = document.getElementById("burgerName");
+  const burguerDesc = document.getElementById("burgerDesc");
+  const burguerImg = document.getElementById("burgerImage");
 
-const burguerName = document.getElementById("burgerName");
-const burguerDesc = document.getElementById("burgerDesc");
-const burguerImg = document.getElementById("burgerImage");
+  burguerName.textContent = selectedProduct[0];
+  burguerDesc.textContent = selectedProduct[1];
+  burguerImg.src = selectedProduct[2];
+  burguerImg.alt = selectedProduct[0];
 
-burguerName.textContent = selectedProduct[0];
-burguerDesc.textContent = selectedProduct[1];
-burguerImg.src = selectedProduct[2];
-burguerImg.alt = selectedProduct[0];
+  function renderIngs() {
+    ingList.innerHTML = "";
+    ingredients.forEach((ingredient, index) => {
+      const ingName = ingredient[0];
+      const ingPrice = ingredient[1];
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
 
-function renderIngs() {
-  ingList.innerHTML = "";
-  ingredients.forEach((ingredient, index) => {
-    const ingName = ingredient[0];
-    const ingPrice = ingredient[1];
-    const label = document.createElement("label");
-    const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = index;
+      checkbox.checked = ingredient[2];
 
-    checkbox.type = "checkbox";
-    checkbox.value = index;
-    checkbox.checked = ingredient[2];
+      label.textContent = `${ingName} (+ R$ ${ingPrice.toFixed(2)})`;
+      label.prepend(checkbox);
+      ingList.append(label);
 
-    label.textContent = `${ingName} (+ R$ ${ingPrice.toFixed(2)})`;
-    label.prepend(checkbox);
-    ingList.append(label);
-
-    checkbox.addEventListener("change", () => {
-      updatePrice();
+      checkbox.addEventListener("change", () => {
+        updatePrice();
+      });
     });
-  });
-}
+  }
 
-function updatePrice() {
-  const extraPrice = ingredients.reduce((total, ingredient, index) => {
-    const checkbox = ingList.querySelector(`input[value="${index}"]`);
-    if (checkbox.checked && !ingredient[2]) {
-      return total + ingredient[1];
-    }
-    return total;
-  }, 0);
-  burguerPrice.textContent = `R$ ${(basePrice + extraPrice).toFixed(2).replace(".", ",")}`;
-  return basePrice + extraPrice;
-}
+  function updatePrice() {
+    const extraPrice = ingredients.reduce((total, ingredient, index) => {
+      const checkbox = ingList.querySelector(`input[value="${index}"]`);
+      if (checkbox.checked && !ingredient[2]) {
+        return total + ingredient[1];
+      }
+      return total;
+    }, 0);
+    burguerPrice.textContent = `R$ ${(basePrice + extraPrice).toFixed(2).replace(".", ",")}`;
+    return basePrice + extraPrice;
+  }
 
-function getIngs() {
-  const selectIngs = [];
-  ingredients.forEach((ingredient, index) => {
-    const checkbox = ingList.querySelector(`input[value="${index}"]`);
-    if (checkbox.checked) {
-      selectIngs.push(ingredient[0]);
-    }
-  });
-  return selectIngs;
-}
-
-function loadIngredients(productID) {
-  ingredients.forEach((ingredient) => {
-    ingredient[2] = false;
-  });
-  const select = (names) => {
-    ingredients.forEach((ingredient) => {
-      if (names.includes(ingredient[0])) {
-        ingredient[2] = true;
+  function getIngs() {
+    const selectIngs = [];
+    ingredients.forEach((ingredient, index) => {
+      const checkbox = ingList.querySelector(`input[value="${index}"]`);
+      if (checkbox.checked) {
+        selectIngs.push(ingredient[0]);
       }
     });
-  };
-  switch (productID) {
-    case 0:
-      select([
-        "Pão de brioche",
-        "Hambúrguer bovino 100g",
-        "Queijo cheddar",
-        "Tomate",
-        "Cebola roxa",
-        "Maionese",
-      ]);
-      break;
+    return selectIngs;
   }
+
+  function loadIngredients(productID) {
+    ingredients.forEach((ingredient) => {
+      ingredient[2] = false;
+    });
+    const select = (names) => {
+      ingredients.forEach((ingredient) => {
+        if (names.includes(ingredient[0])) {
+          ingredient[2] = true;
+        }
+      });
+    };
+    switch (productID) {
+      case 0:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo cheddar",
+          "Tomate",
+          "Cebola roxa",
+          "Maionese",
+        ]);
+        break;
+    }
+  }
+
+  addCart.addEventListener("click", () => {
+    const selectIngs = getIngs();
+    const finalPrice = updatePrice();
+
+    const burguer = [
+      productID,
+      selectedProduct[0],
+      selectedProduct[2],
+      selectIngs,
+      finalPrice,
+      1,
+    ];
+    const cart = loadCart();
+    cart.push(burguer);
+    saveCart(cart);
+  });
+
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart)); //Armazena o conteúdo do carrinho "cart" em uma string json local, dentro do local storage - https://www.w3schools.com/jsref/prop_win_localstorage.asp
+  }
+
+  function loadCart() {
+    return JSON.parse(localStorage.getItem("cart")) || []; //Capta o json, dentro do local storage, e o transforma em uma estrutura js, ao invés de uma string. || [] indica que o carrinho começará vazio, ao invés de null - https://www.w3schools.com/jsref/prop_win_localstorage.asp
+  }
+
+  loadIngredients(productID);
+  renderIngs();
+  updatePrice();
 }
-
-addCart.addEventListener("click", () => {
-  const selectIngs = getIngs();
-  const finalPrice = updatePrice();
-
-  const burguer = ["D'BURGUERS MARCANTE", selectIngs, finalPrice];
-  console.log(burguer);
-});
-
-loadIngredients(productID);
-renderIngs();
-updatePrice();
