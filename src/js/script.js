@@ -96,17 +96,17 @@ function renderCart() {
   cartItems.innerHTML = "";
 
   const total = cartProducts.reduce((acc, item) => {
-    return acc + item[0][4] * item[1]; //preco * quantidade
+    return acc + item[4] * item[5]; //preco * quantidade
   }, 0);
 
   cartProducts.forEach((product, index) => {
-    const [name, , , , price] = product[0];
-    const quantity = product[1];
+    const [productID, name, image, ingredients, price, quantity] = product;
     const subT = quantity * price;
 
     const nameCart = document.createElement("h3");
     const priceCart = document.createElement("span");
     const quantCart = document.createElement("span");
+    const ingredientCart = document.createElement("p");
     const subTotal = document.createElement("span");
     const rmvButton = document.createElement("button");
     const upButton = document.createElement("button");
@@ -120,6 +120,7 @@ function renderCart() {
 
     rmvButton.addEventListener("click", () => {
       cartProducts.splice(index, 1);
+      saveCart(cartProducts);
       renderCart();
     });
 
@@ -127,7 +128,8 @@ function renderCart() {
     upButton.textContent = "+";
 
     upButton.addEventListener("click", () => {
-      product[1]++;
+      product[5]++;
+      saveCart(cartProducts);
       renderCart();
     });
 
@@ -135,18 +137,20 @@ function renderCart() {
     dwnButton.textContent = "-";
 
     dwnButton.addEventListener("click", () => {
-      if (product[1] > 1) {
-        product[1]--;
+      if (product[5] > 1) {
+        product[5]--;
       } else {
         cartProducts.splice(index, 1);
       }
+      saveCart(cartProducts);
       renderCart();
     });
-
+    ingredientCart.textContent = ingredients.join(", ");
     quantCart.textContent = `Quantidade: ${quantity}`;
     subTotal.textContent = `Subtotal: R$ ${subT.toFixed(2).replace(".", ",")}`;
     cartItems.append(
       nameCart,
+      ingredientCart,
       priceCart,
       quantCart,
       subTotal,
@@ -162,11 +166,11 @@ function renderCart() {
 }
 
 function loadCart() {
-  return JSON.parse(localStorage.getItem("cart") || []);
+  return JSON.parse(localStorage.getItem("cart") || "[]");
 }
 
 function saveCart(cart) {
-  localStorage.setItem(("cart", JSON.stringify(cart)));
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 renderProducts(products);
 renderCart();

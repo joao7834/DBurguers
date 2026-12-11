@@ -135,6 +135,8 @@ if (!Number.isInteger(productID) || !selectedProduct) {
     const cart = loadCart();
     cart.push(burguer);
     saveCart(cart);
+
+    window.location.href = "index.html";
   });
 
   function saveCart(cart) {
