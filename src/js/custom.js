@@ -39,6 +39,10 @@ const selectedProduct = products[productID];
 if (!Number.isInteger(productID) || !selectedProduct) {
   window.location.href = "index.html";
 } else {
+  const ingredientSection = document.getElementById("ingredientes");
+  if (selectedProduct[3] !== "hamburguer") {
+    ingredientSection.classList.add("d-none");
+  }
   let basePrice = selectedProduct[4];
 
   const burguerName = document.getElementById("burgerName");
@@ -106,16 +110,178 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         }
       });
     };
+
     switch (productID) {
+      // COMBOS: não possuem personalização de ingredientes
       case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        break;
+
+      // D'BURGUERS MARCANTE
+      case 5:
         select([
           "Pão de brioche",
           "Hambúrguer bovino 100g",
           "Queijo cheddar",
           "Tomate",
           "Cebola roxa",
-          "Maionese",
+          "Maionese D'Burguers",
         ]);
+        break;
+
+      // D'BURGUERS 01
+      case 6:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo prato",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // D'BURGUERS 02
+      case 7:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo prato",
+          "Bacon",
+          "Ovo",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // D'BURGUERS 03
+      case 8:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo prato",
+          "Bacon",
+          "Ovo",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // DUPLO BACON
+      case 9:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo cheddar",
+          "Bacon",
+          "Maionese especial",
+        ]);
+        break;
+
+      // TRADICIONAL
+      case 10:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo prato",
+          "Ovo",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // 01 TURBINADO
+      case 11:
+        select([
+          "Pão de brioche",
+          "Hambúrguer bovino 100g",
+          "Queijo prato",
+          "Ovo",
+          "Bacon",
+          "Alface",
+          "Cebola",
+          "Tomate",
+          "Maionese D'Burguers",
+        ]);
+        break;
+
+      // COSTELA +18
+      case 12:
+        select([
+          "Pão de brioche",
+          "Hambúrguer de costela 100g",
+          "Queijo prato",
+          "Bacon",
+          "Ovo",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // COSTELÃO
+      case 13:
+        select([
+          "Pão de brioche",
+          "Hambúrguer de costela 100g",
+          "Queijo prato",
+          "Bacon",
+          "Ovo",
+          "Maionese especial",
+          "Cebola roxa",
+          "Alface",
+          "Tomate",
+        ]);
+        break;
+
+      // KIDS
+      case 14:
+        select(["Pão de brioche", "Hambúrguer bovino 100g", "Queijo prato"]);
+        break;
+
+      // FRANGO
+      case 15:
+        select([
+          "Pão de brioche",
+          "Hambúrguer de frango",
+          "Queijo cheddar",
+          "Maionese D'Burguers",
+          "Bacon",
+          "Ovo",
+          "Alface",
+          "Tomate",
+          "Cebola",
+        ]);
+        break;
+
+      // FRANGO COM CATUPIRY
+      case 16:
+        select([
+          "Pão de brioche",
+          "Hambúrguer de frango",
+          "Queijo cheddar",
+          "Catupiry",
+          "Maionese D'Burguers",
+          "Bacon",
+          "Ovo",
+          "Alface",
+          "Tomate",
+          "Cebola",
+        ]);
+        break;
+
+      default:
         break;
     }
   }
