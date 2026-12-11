@@ -1,89 +1,3 @@
-const products = [
-  [
-    "D'BURGUERS MARCANTE",
-    "Pão de brioche, 1 hamburguer 100g, queijo cheddar, tomate e cebola roxa, maionese.",
-    "src/assets/classic.png",
-    "hamburguer",
-    23.9,
-  ],
-  [
-    "D'Burguer's 01",
-    "Pão de brioche, 1 hamburguer 100g, queijo prato, maionese especial, cebola roxa, alface e tomate.",
-    "src/assets/01.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's 02",
-    "Pão de brioche, 2 hambúrgueres 100g, queijo prato, bacon, ovo, maionese especial, cebola roxa, alface e tomate.",
-    "src/assets/02.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's 03",
-    "Pão de brioche, 3 hambúrguer 100g, queijo prato, maionese especial, bacon, ovo, cebola roxa, alface e tomate.",
-    "src/assets/03.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Duplo Bacon",
-    "Pão de brioche, 2 hamburguer 100g, queijo cheddar, bacon em dobro e maionese especial.",
-    "src/assets/DB.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Tradicional",
-    "Pão de brioche, 1 hamburguer 100g, queijo prato, ovo, maionese especial, cebola roxa, alface e tomate.",
-    "src/assets/TD.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's 01 Turbinado",
-    "Pão de brioche, 1 hamburguer 100g, queijo prato, ovo, bacon, cebola, alface, tomate e maionese D'Burguers.",
-    "src/assets/01.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Costela",
-    "Pão de brioche, 1 hamburguer 100g de costela, queijo prato, bacon, ovo, maionese especial, alface e tomate.",
-    "src/assets/Cs.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Costelão",
-    "Pão de brioche, 2 hamburgueres 100g, queijo prato, bacon, ovo, maionese especial, cebola roxa, alface e tomate.",
-    "src/assets/CT.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Kids",
-    "Pão de brioche, 1 hamburguer 100g, queijo prato.",
-    "src/assets/KD.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Frango",
-    "Pão de brioche, 1 hamburguer de frango, queijo cheddar, maionese D'Burguers, bacon, ovo, alface, tomate e cebola.",
-    "src/assets/FR.png",
-    "hamburguer",
-    25.9,
-  ],
-  [
-    "D'Burguer's Frango C/Catupiry",
-    "Pão de brioche, 1 hamburguer de frango, queijo cheddar, catupiry, maionese D'Burguers, bacon, ovo, alface, tomate e cebola.",
-    "src/assets/FC.png",
-    "hamburguer",
-    25.9,
-  ],
-];
 const cart = document.getElementById("cart");
 const cartItems = document.getElementById("cartItems");
 const openCart = document.getElementById("openCart");
@@ -140,16 +54,8 @@ function renderProducts(lista) {
     buyButton.textContent = "Adicionar ao carrinho";
 
     buyButton.addEventListener("click", () => {
-      const eProduct = cartProducts.find((item) => {
-        return item[0][0] === product[0];
-      });
-
-      if (eProduct) {
-        eProduct[1]++;
-      } else {
-        cartProducts.push([product, 1]);
-      }
-      renderCart();
+      const idProduct = products.indexOf(product);
+      window.location.href = `customize.html?id=${idProduct}`; //Usando window location para compartilhar dados entre páginas - https://www.w3schools.com/jsref/obj_location.asp
     });
 
     cardBody.append(title, paragraph, priceElement, buyButton);

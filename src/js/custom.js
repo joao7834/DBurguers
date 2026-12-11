@@ -25,7 +25,24 @@ const ingList = document.getElementById("ingredientes");
 const burguerPrice = document.getElementById("burguerPrice");
 const addCart = document.getElementById("addCart");
 
-let basePrice = 23.9;
+const params = new URLSearchParams(window.location.search);
+const productID = Number(params.get("id"));
+const selectedProduct = products[productID];
+
+if (!selectedProduct) {
+  window.location.href = "index.html";
+}
+
+let basePrice = selectedProduct[4];
+
+const burguerName = document.getElementById("burgerName");
+const burguerDesc = document.getElementById("burgerDesc");
+const burguerImg = document.getElementById("burgerImage");
+
+burguerName.textContent = selectedProduct[0];
+burguerDesc.textContent = selectedProduct[1];
+burguerImg.src = selectedProduct[2];
+burguerImg.alt = selectedProduct[0];
 
 function renderIngs() {
   ingList.innerHTML = "";
@@ -58,6 +75,53 @@ function updatePrice() {
     return total;
   }, 0);
   burguerPrice.textContent = `R$ ${(basePrice + extraPrice).toFixed(2).replace(".", ",")}`;
+  return basePrice + extraPrice;
 }
+
+function getIngs() {
+  const selectIngs = [];
+  ingredients.forEach((ingredient, index) => {
+    const checkbox = ingList.querySelector(`input[value="${index}"]`);
+    if (checkbox.checked) {
+      selectIngs.push(ingredient[0]);
+    }
+  });
+  return selectIngs;
+}
+
+function loadIngredients(productID) {
+  ingredients.forEach((ingredient) => {
+    ingredient[2] = false;
+  });
+  const select = (names) => {
+    ingredients.forEach((ingredient) => {
+      if (names.includes(ingredient[0])) {
+        ingredient[2] = true;
+      }
+    });
+  };
+  switch (productID) {
+    case 0:
+      select([
+        "Pão de brioche",
+        "Hambúrguer bovino 100g",
+        "Queijo cheddar",
+        "Tomate",
+        "Cebola roxa",
+        "Maionese",
+      ]);
+      break;
+  }
+}
+
+addCart.addEventListener("click", () => {
+  const selectIngs = getIngs();
+  const finalPrice = updatePrice();
+
+  const burguer = ["D'BURGUERS MARCANTE", selectIngs, finalPrice];
+  console.log(burguer);
+});
+
+loadIngredients(productID);
 renderIngs();
 updatePrice();
