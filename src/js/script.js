@@ -114,7 +114,7 @@ function renderCart() {
     const dwnButton = document.createElement("button");
 
     nameCart.textContent = name;
-    priceCart.textContent = `Preço p/Unidade: R$ ${price.toFixed(2).replace(".", ",")}`;
+    priceCart.textContent = `Preço p/Unidade: R$ ${price.toFixed(2).replace(".", ",")}`; //Deixa as vars float com 2 casas decimais, com "," ao inves de "."
 
     rmvButton.classList.add("btn", "btn-outline-danger", "btn-sm");
     rmvButton.textContent = "Remover";

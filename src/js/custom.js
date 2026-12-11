@@ -112,7 +112,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
     };
 
     switch (productID) {
-      // COMBOS: não possuem personalização de ingredientes
       case 0:
       case 1:
       case 2:
@@ -120,7 +119,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
       case 4:
         break;
 
-      // D'BURGUERS MARCANTE
       case 5:
         select([
           "Pão de brioche",
@@ -132,7 +130,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // D'BURGUERS 01
       case 6:
         select([
           "Pão de brioche",
@@ -145,7 +142,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // D'BURGUERS 02
       case 7:
         select([
           "Pão de brioche",
@@ -160,7 +156,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // D'BURGUERS 03
       case 8:
         select([
           "Pão de brioche",
@@ -175,7 +170,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // DUPLO BACON
       case 9:
         select([
           "Pão de brioche",
@@ -186,7 +180,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // TRADICIONAL
       case 10:
         select([
           "Pão de brioche",
@@ -200,7 +193,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // 01 TURBINADO
       case 11:
         select([
           "Pão de brioche",
@@ -215,7 +207,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // COSTELA +18
       case 12:
         select([
           "Pão de brioche",
@@ -230,7 +221,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // COSTELÃO
       case 13:
         select([
           "Pão de brioche",
@@ -245,12 +235,10 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // KIDS
       case 14:
         select(["Pão de brioche", "Hambúrguer bovino 100g", "Queijo prato"]);
         break;
 
-      // FRANGO
       case 15:
         select([
           "Pão de brioche",
@@ -265,7 +253,6 @@ if (!Number.isInteger(productID) || !selectedProduct) {
         ]);
         break;
 
-      // FRANGO COM CATUPIRY
       case 16:
         select([
           "Pão de brioche",
