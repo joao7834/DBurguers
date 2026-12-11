@@ -1,22 +1,16 @@
 
-/* CABEÇALHO */
-
 .customize-header {
     border-bottom: 1px solid #383838;
 }
 
-/* CARTÕES */
-
 .product-card {
     --bs-card-bg: var(--bg-card);
-    --bs-card-color: var(--text-main);
+    --bs-card-color: var(--text-main); /*Pega vars do bootstrap*/
 
     border: 1px solid #383838;
     border-radius: 16px;
     overflow: hidden;
 }
-
-/* IMAGEM */
 
 .product-image {
     height: 300px;
@@ -24,13 +18,9 @@
     background-color: #202020;
 }
 
-/* PRODUTO */
-
 #burgerName {
     color: var(--accent);
 }
-
-/* INGREDIENTES */
 
 #ingdList label {
     display: flex;
@@ -52,15 +42,11 @@
     accent-color: var(--accent);
 }
 
-/* PREÇO */
-
 #burguerPrice {
     color: var(--accent);
 }
 
-/* RESPONSIVIDADE */
-
-@media (max-width: 767px) {
+@media (max-width: 767px) { /*Utilização de media para realizar responsividade a outros dispositivos. https://www.w3schools.com/css/css_rwd_mediaqueries.asp \ https://www.w3schools.com/css/css3_mediaqueries.asp*/
     .product-image {
         height: 230px;
     }
